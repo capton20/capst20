@@ -37,7 +37,7 @@
                 <div class="bg-white rounded-xl p-5 border border-stone-200/80 shadow-sm">
                     <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Omzet Hari Ini</p>
                     <p class="mt-2 text-2xl font-extrabold text-stone-900">Rp {{ number_format($omzet, 0, ',', '.') }}</p>
-                    <p class="text-xs text-stone-500">{{ $counts['selesai'] ?? 0 }} transaksi selesai</p>
+                    <p class="text-xs text-stone-500">dari pembayaran lunas hari ini</p>
                 </div>
             </div>
 
@@ -69,7 +69,10 @@
                             <p class="text-xs text-stone-500 mt-1 line-clamp-1">
                                 {{ $order->items->count() }} menu ({{ $order->items->map(fn ($i) => $i->quantity . 'x ' . $i->menu_name)->implode(', ') }})
                             </p>
-                            <p class="font-bold text-stone-900 mt-2">Rp {{ number_format($order->total_price, 0, ',', '.') }}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <p class="font-bold text-stone-900">Rp {{ number_format($order->total_price, 0, ',', '.') }}</p>
+                                <span class="text-xs font-semibold {{ $order->is_paid ? 'text-emerald-700' : 'text-amber-700' }}">{{ $order->is_paid ? 'Lunas (' . $order->paidPayment->channel_label . ')' : 'Belum dibayar' }}</span>
+                            </div>
                         </a>
                     @empty
                         <div class="bg-white rounded-xl p-8 border border-stone-200/80 text-center text-sm text-stone-500">Belum ada pesanan pada filter ini.</div>
@@ -143,6 +146,34 @@
                                 <span class="text-lg font-bold text-stone-900">Total Pembayaran</span>
                                 <span class="text-2xl font-extrabold text-stone-900">Rp {{ number_format($selected->total_price, 0, ',', '.') }}</span>
                             </div>
+
+                            <!-- Pembayaran (PBI-15) -->
+                            @if ($selected->is_paid)
+                                <div class="flex items-center justify-between gap-3 rounded-lg bg-emerald-50 border border-emerald-200 p-4">
+                                    <div>
+                                        <p class="font-semibold text-emerald-900">Lunas &bull; {{ $selected->paidPayment->channel_label }}</p>
+                                        <p class="text-xs text-emerald-800">{{ $selected->paidPayment->paid_at->format('d/m/Y H:i') }}{{ $selected->paidPayment->reference ? ' • ' . $selected->paidPayment->reference : '' }}</p>
+                                    </div>
+                                    <a href="{{ route('kasir.orders.receipt', $selected) }}" class="shrink-0 px-4 py-2 rounded-lg bg-white border border-emerald-300 text-sm font-semibold text-emerald-900 hover:bg-emerald-100">Cetak Struk</a>
+                                </div>
+                            @elseif ($selected->status !== 'dibatalkan')
+                                <form method="POST" action="{{ route('kasir.orders.cash', $selected) }}" x-data="{ cash: '{{ old('cash_received') }}', total: {{ (int) $selected->total_price }} }" class="rounded-lg bg-amber-50 border border-amber-200 p-4 space-y-3">
+                                    @csrf
+                                    <p class="font-semibold text-amber-900">Belum dibayar &bull; catat pembayaran tunai</p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <label for="cash_received" class="sr-only">Uang diterima</label>
+                                        <input id="cash_received" type="number" name="cash_received" x-model="cash" min="{{ (int) $selected->total_price }}" step="500" required placeholder="Uang diterima (Rp)"
+                                               class="flex-1 bg-white border border-amber-300 text-sm rounded-lg p-2.5 focus:ring-coffee-700 focus:border-coffee-700">
+                                        <button type="submit" class="px-4 py-2.5 rounded-lg bg-espresso hover:bg-black text-white text-sm font-semibold">Simpan &amp; Cetak Struk</button>
+                                    </div>
+                                    <p class="text-sm text-amber-900" x-show="cash">
+                                        Kembalian: <b x-text="cash - total >= 0 ? 'Rp ' + (cash - total).toLocaleString('id-ID') : 'uang kurang'"></b>
+                                    </p>
+                                    @error('cash_received')
+                                        <p class="text-sm text-rose-700 font-medium">{{ $message }}</p>
+                                    @enderror
+                                </form>
+                            @endif
 
                             @if ($selected->next_status)
                                 <form method="POST" action="{{ route('kasir.orders.status', $selected) }}">

@@ -20,6 +20,11 @@
                                 <span class="px-2.5 py-0.5 rounded-full bg-espresso text-white">Meja {{ $order->diningTable->number }}</span>
                             @endif
                             <x-order-status :status="$order->status" />
+                            @if ($order->is_paid)
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Lunas</span>
+                            @elseif ($order->status !== 'dibatalkan')
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Belum dibayar</span>
+                            @endif
                         </div>
                         <h2 class="text-2xl font-extrabold text-espresso mt-2">Pesanan {{ $order->code }}</h2>
                         <p class="text-xs text-stone-500">{{ $order->created_at->translatedFormat('d M Y, H:i') }} WIB &bull; {{ $order->items->sum('quantity') }} item</p>

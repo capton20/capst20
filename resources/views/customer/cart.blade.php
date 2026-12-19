@@ -112,10 +112,27 @@
                     <div class="rounded-xl bg-stone-100 p-4 flex items-center justify-between">
                         <span>
                             <span class="block font-bold text-espresso">Total Pembayaran</span>
-                            <span class="block text-xs text-stone-500">Bayar di kasir</span>
+                            <span class="block text-xs text-stone-500">Sudah termasuk semua item</span>
                         </span>
                         <span class="text-2xl font-extrabold text-espresso">Rp {{ number_format($total, 0, ',', '.') }}</span>
                     </div>
+
+                    <!-- Metode pembayaran (PBI-13) -->
+                    <fieldset>
+                        <legend class="text-sm font-semibold text-espresso mb-2">Metode Pembayaran</legend>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="rounded-xl border-2 border-stone-200 p-3 cursor-pointer has-[:checked]:border-coffee-600 has-[:checked]:bg-orange-50/60">
+                                <input type="radio" name="payment_method" value="online" form="checkout-form" class="sr-only" {{ old('payment_method', 'online') === 'online' ? 'checked' : '' }}>
+                                <span class="block text-sm font-bold text-espresso">Bayar Online</span>
+                                <span class="block text-xs text-stone-500">QRIS, GoPay, ShopeePay, VA</span>
+                            </label>
+                            <label class="rounded-xl border-2 border-stone-200 p-3 cursor-pointer has-[:checked]:border-coffee-600 has-[:checked]:bg-orange-50/60">
+                                <input type="radio" name="payment_method" value="tunai" form="checkout-form" class="sr-only" {{ old('payment_method') === 'tunai' ? 'checked' : '' }}>
+                                <span class="block text-sm font-bold text-espresso">Bayar di Kasir</span>
+                                <span class="block text-xs text-stone-500">Tunai setelah pesan</span>
+                            </label>
+                        </div>
+                    </fieldset>
 
                     <form id="checkout-form" method="POST" action="{{ route('cart.checkout') }}">
                         @csrf

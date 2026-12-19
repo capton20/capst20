@@ -43,6 +43,22 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function payments()
+    {
+        return $this->hasMany(Payment::class)->latest('id');
+    }
+
+    // Pembayaran yang sudah lunas (PBI-13/15)
+    public function paidPayment()
+    {
+        return $this->hasOne(Payment::class)->where('status', 'berhasil');
+    }
+
+    public function getIsPaidAttribute(): bool
+    {
+        return $this->paidPayment !== null;
+    }
+
     public function getStatusLabelAttribute(): string
     {
         return self::STATUSES[$this->status] ?? ucfirst($this->status);

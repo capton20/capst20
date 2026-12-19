@@ -31,10 +31,13 @@
                             {{ __('Kategori Menu') }}
                         </x-nav-link>
                         <x-nav-link :href="route('admin.menus.index')" :active="request()->routeIs('admin.menus.*')">
-                            {{ __('Menu Makanan & Minuman') }}
+                            {{ __('Menu') }}
                         </x-nav-link>
                         <x-nav-link :href="route('admin.tables.index')" :active="request()->routeIs('admin.tables.*')">
                             {{ __('Kelola Meja') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                            {{ __('Laporan') }}
                         </x-nav-link>
                     @elseif (Auth::user()->role === 'kasir')
                         <x-nav-link :href="route('kasir.orders.index')" :active="request()->routeIs('kasir.orders.index')">
@@ -45,6 +48,12 @@
                         </x-nav-link>
                         <x-nav-link :href="route('kasir.menus.index')" :active="request()->routeIs('kasir.menus.*')">
                             {{ __('Ketersediaan Menu') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('kasir.reservations.index')" :active="request()->routeIs('kasir.reservations.*')">
+                            {{ __('Reservasi') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('kasir.payments.index')" :active="request()->routeIs('kasir.payments.*')">
+                            {{ __('Riwayat Pembayaran') }}
                         </x-nav-link>
                     @else
                         <!-- Menu khusus Customer -->
@@ -121,10 +130,13 @@
                     {{ __('Kategori Menu') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.menus.index')" :active="request()->routeIs('admin.menus.*')">
-                    {{ __('Menu Makanan & Minuman') }}
+                    {{ __('Menu') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.tables.index')" :active="request()->routeIs('admin.tables.*')">
                     {{ __('Kelola Meja') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                    {{ __('Laporan') }}
                 </x-responsive-nav-link>
             @elseif (Auth::user()->role === 'kasir')
                 <x-responsive-nav-link :href="route('kasir.orders.index')" :active="request()->routeIs('kasir.orders.index')">
@@ -135,6 +147,12 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('kasir.menus.index')" :active="request()->routeIs('kasir.menus.*')">
                     {{ __('Ketersediaan Menu') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('kasir.reservations.index')" :active="request()->routeIs('kasir.reservations.*')">
+                    {{ __('Reservasi') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('kasir.payments.index')" :active="request()->routeIs('kasir.payments.*')">
+                    {{ __('Riwayat Pembayaran') }}
                 </x-responsive-nav-link>
             @else
                 <x-responsive-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">

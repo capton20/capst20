@@ -69,22 +69,19 @@
                     </div>
                 </div>
 
-                <!-- Status Sistem -->
-                <div class="bg-white rounded-xl p-6 border border-stone-200/80 shadow-sm flex items-center justify-between">
+                <!-- Ringkasan hari ini (PBI-20) -->
+                <a href="{{ route('admin.reports.index', ['from' => today()->format('Y-m-d'), 'to' => today()->format('Y-m-d')]) }}" class="bg-white rounded-xl p-6 border border-stone-200/80 shadow-sm flex items-center justify-between hover:border-amber-700/50 transition">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Status Sistem</p>
-                        <div class="flex items-center space-x-2 mt-2">
-                            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span class="text-lg font-bold text-stone-900">Operasional</span>
-                        </div>
-                        <p class="text-xs text-stone-500 mt-1">JOGO Kopi Self-Order</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Omzet Hari Ini</p>
+                        <h3 class="text-2xl font-extrabold text-stone-900 mt-1 tabular-nums">Rp {{ number_format($stats['revenue_today'], 0, ',', '.') }}</h3>
+                        <p class="text-xs text-stone-600 mt-1">{{ $stats['orders_today'] }} pesanan &bull; {{ $stats['reservations_pending'] }} reservasi menunggu</p>
                     </div>
                     <div class="w-12 h-12 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                         </svg>
                     </div>
-                </div>
+                </a>
             </div>
 
             <!-- Quick Action Shortcuts -->

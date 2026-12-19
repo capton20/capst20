@@ -50,7 +50,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 lg:pt-40 lg:pb-28 grid lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-medium text-emerald-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Buka hari ini &bull; 08.00 - 22.00 WIB
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Buka hari ini &bull; 18.00 - 23.00 WIB
                     </span>
                     <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
                         Kopi Nusantara,<br>
@@ -220,7 +220,7 @@
                     <p class="font-extrabold text-espresso">JOGO KOPI <span class="ms-1 px-2 py-0.5 rounded-full bg-white text-stone-600 font-medium text-xs">Roastery &amp; Cafe</span></p>
                     <p class="mt-1 text-xs">Kenyamanan cita rasa kopi nusantara dalam suasana hangat dan bersahaja.</p>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-white text-xs w-fit">Buka: 08.00 - 22.00 WIB</span>
+                <span class="px-3 py-1 rounded-full bg-white text-xs w-fit">Buka: 18.00 - 23.00 WIB</span>
                 <p class="text-xs">&copy; {{ date('Y') }} JOGO KOPI. All rights reserved.</p>
             </div>
         </footer>

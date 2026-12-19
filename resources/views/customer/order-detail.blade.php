@@ -79,6 +79,31 @@
                     <span class="text-xs font-semibold uppercase text-stone-500">Total Transaksi</span>
                     <span class="text-2xl font-extrabold text-espresso">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
                 </div>
+
+                <!-- Status pembayaran (PBI-13) -->
+                @php $lastPayment = $order->payments->first(); @endphp
+                @if ($order->is_paid)
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+                        <p class="font-bold text-emerald-900">Lunas &bull; {{ $order->paidPayment->channel_label }}</p>
+                        <p class="text-xs text-emerald-800">Dibayar {{ $order->paidPayment->paid_at->format('d/m/Y H:i') }} WIB</p>
+                    </div>
+                @elseif ($order->status !== 'dibatalkan')
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-3">
+                        <div>
+                            <p class="font-bold text-amber-900">Belum dibayar</p>
+                            <p class="text-xs text-amber-800">
+                                @if ($lastPayment && $lastPayment->method === 'online')
+                                    Pembayaran online terakhir: <x-payment-status :status="$lastPayment->status" class="!py-0" />
+                                @else
+                                    Bayar online sekarang, atau bayar tunai di kasir.
+                                @endif
+                            </p>
+                        </div>
+                        <a href="{{ route('payments.pay', $order->id) }}" class="block text-center w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold transition">
+                            {{ $lastPayment?->status === 'menunggu' ? 'Lanjutkan Pembayaran Online' : 'Bayar Online (QRIS / E-Wallet / VA)' }}
+                        </a>
+                    </div>
+                @endif
                 <a href="{{ route('catalog.index') }}" class="block text-center w-full py-3 rounded-xl bg-espresso hover:bg-black text-white font-semibold transition">Tambah Pesanan Baru</a>
                 <a href="{{ route('orders.index') }}" class="block text-center w-full py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold transition">Kembali ke Daftar Pesanan</a>
             </aside>

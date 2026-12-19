@@ -36,6 +36,11 @@ class User extends Authenticatable
         return $this->hasMany(Order::class);
     }
 
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
     /**
      * Determine whether the user is an admin.
      */
