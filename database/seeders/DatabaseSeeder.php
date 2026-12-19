@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
@@ -81,39 +82,50 @@ class DatabaseSeeder extends Seeder
                 'category_id' => $kategoriEspresso->id,
                 'name' => 'Kopi Susu Gula Aren JOGO',
                 'description' => 'Espresso house blend dipadukan dengan susu segar dan gula aren murni khas Jawa Tengah.',
+                'image' => 'menus/kopi-susu-gula-aren.jpg',
                 'price' => 22000,
             ],
             [
                 'category_id' => $kategoriEspresso->id,
                 'name' => 'Caffe Latte Double Shot',
                 'description' => 'Espresso ganda dengan steamed milk lembut berkarakter floral dan nutty.',
+                'image' => 'menus/caffe-latte.jpg',
                 'price' => 26000,
             ],
             [
                 'category_id' => $kategoriManual->id,
                 'name' => 'V60 Gayo Natural',
                 'description' => 'Seduhan manual biji Arabika Aceh Gayo dengan rasa manis buah dan aroma melati.',
+                'image' => 'menus/v60-gayo.jpg',
                 'price' => 28000,
             ],
             [
                 'category_id' => $kategoriNonKopi->id,
                 'name' => 'Ceremonial Matcha Latte',
                 'description' => 'Matcha murni dari Uji Jepang dengan perpaduan susu oat oatmilk yang gurih.',
+                'image' => 'menus/matcha-latte.jpg',
                 'price' => 27000,
             ],
             [
                 'category_id' => $kategoriMakanan->id,
                 'name' => 'Roti Bakar Kaya Butter',
                 'description' => 'Roti panggang renyah dengan selai srikaya buatan rumah dan butter New Zealand.',
+                'image' => 'menus/roti-bakar.webp',
                 'price' => 20000,
             ],
         ];
 
         foreach ($menus as $menu) {
-            Menu::firstOrCreate(
+            $saved = Menu::firstOrCreate(
                 ['name' => $menu['name']],
                 $menu
             );
+
+            // Pasang foto contoh hanya kalau menu belum punya foto
+            if (! $saved->image_url) {
+                Storage::disk('public')->put($menu['image'], file_get_contents(__DIR__ . '/images/' . basename($menu['image'])));
+                $saved->update(['image' => $menu['image']]);
+            }
         }
 
         // Meja
@@ -129,5 +141,7 @@ class DatabaseSeeder extends Seeder
         foreach ($tables as $table) {
             DiningTable::firstOrCreate(['number' => $table['number']], $table);
         }
+
+        $this->call(DemoDataSeeder::class);
     }
 }

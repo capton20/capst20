@@ -75,8 +75,11 @@ Dibuat oleh `php artisan db:seed` untuk pengembangan lokal. Ganti passwordnya se
 |---|---|---|
 | Admin | `admin@jogokopi.com` | `password` |
 | Kasir | `kasir@jogokopi.com` | `password` |
+| Pelanggan | `pelanggan@jogokopi.com` | `password` |
+| Pelanggan | `budi@jogokopi.com` | `password` |
+| Pelanggan | `siti@jogokopi.com` | `password` |
 
-Pelanggan mendaftar sendiri lewat halaman registrasi.
+Pelanggan baru bisa mendaftar lewat halaman registrasi. Perintah yang sama juga mengisi menu beserta fotonya, pesanan, pembayaran, dan reservasi contoh.
 
 ## Pembayaran Midtrans
 
