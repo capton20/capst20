@@ -101,6 +101,7 @@ class CartController extends Controller
         // 2. Validasi jenis pesanan & nomor meja (PBI-8)
         $validated = $request->validate([
             'order_type' => ['required', Rule::in(['dine_in', 'takeaway'])],
+            'payment_method' => ['nullable', Rule::in(['tunai', 'online'])],
             'dining_table_id' => [
                 'exclude_if:order_type,takeaway',
                 'required',
@@ -124,7 +125,7 @@ class CartController extends Controller
         $totalPrice = collect($cart)->sum(fn ($item, $id) => $menus[$id]->price * $item['quantity']);
 
         // 4. Simpan pesanan beserta item-itemnya
-        DB::transaction(function () use ($cart, $menus, $validated, $totalPrice) {
+        $order = DB::transaction(function () use ($cart, $menus, $validated, $totalPrice) {
             $order = Order::create([
                 'user_id' => Auth::id(),
                 'order_type' => $validated['order_type'],
@@ -142,13 +143,19 @@ class CartController extends Controller
                     'note' => $item['note'] ?: null,
                 ]);
             }
+
+            return $order;
         });
 
-        // 4. Bersihkan keranjang setelah checkout
+        // 5. Bersihkan keranjang setelah checkout
         session()->forget('cart');
 
-        // 5. Arahkan otomatis ke halaman Order Tracking (/orders)
-        return redirect()->route('orders.index')->with('success', 'Pesanan berhasil dibuat!');
+        // 6. Bayar online langsung diarahkan ke Midtrans (PBI-13), tunai dibayar di kasir
+        if (($validated['payment_method'] ?? 'tunai') === 'online') {
+            return redirect()->route('payments.pay', $order->id);
         }
+
+        return redirect()->route('orders.index')->with('success', 'Pesanan berhasil dibuat! Silakan bayar di kasir.');
+    }
 
 }

@@ -37,6 +37,7 @@
                     <div class="hidden md:flex items-center gap-1 rounded-full bg-stone-200/60 p-1 text-sm font-medium">
                         <a href="{{ route('catalog.index') }}" class="px-4 py-1.5 rounded-full transition {{ request()->routeIs('catalog.*') ? 'bg-espresso text-white' : 'text-stone-700 hover:text-espresso' }}">Katalog Menu</a>
                         <a href="{{ route('orders.index') }}" class="px-4 py-1.5 rounded-full transition {{ request()->routeIs('orders.*') ? 'bg-espresso text-white' : 'text-stone-700 hover:text-espresso' }}">Lacak Pesanan</a>
+                        <a href="{{ route('reservations.index') }}" class="px-4 py-1.5 rounded-full transition {{ request()->routeIs('reservations.*') ? 'bg-espresso text-white' : 'text-stone-700 hover:text-espresso' }}">Reservasi</a>
                     </div>
 
                     <div class="flex items-center gap-2">
@@ -62,6 +63,7 @@
                             <x-slot name="content">
                                 <div class="px-4 py-2 text-xs text-stone-500 border-b border-stone-100">{{ Auth::user()->name }}</div>
                                 <x-dropdown-link :href="route('orders.index')" class="md:hidden">Lacak Pesanan</x-dropdown-link>
+                                <x-dropdown-link :href="route('reservations.index')" class="md:hidden">Reservasi</x-dropdown-link>
                                 <x-dropdown-link :href="route('profile.edit')">Profil Saya</x-dropdown-link>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
@@ -102,7 +104,7 @@
                         <p class="font-extrabold text-espresso text-sm">JOGO KOPI <span class="ms-1 px-2 py-0.5 rounded-full bg-white text-stone-600 font-medium text-[11px]">Roastery &amp; Cafe</span></p>
                         <p class="mt-1">Kenyamanan cita rasa kopi nusantara dalam suasana hangat dan bersahaja.</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-white">Buka: 08.00 - 22.00 WIB</span>
+                    <span class="px-3 py-1 rounded-full bg-white">Buka: 18.00 - 23.00 WIB</span>
                     <p>&copy; {{ date('Y') }} JOGO KOPI. All rights reserved.</p>
                 </div>
             </footer>

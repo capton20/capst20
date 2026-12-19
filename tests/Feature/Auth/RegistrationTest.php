@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -27,5 +28,18 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_registered_user_is_customer_and_cannot_open_cashier_pages(): void
+    {
+        $this->post('/register', [
+            'name' => 'Pelanggan Baru',
+            'email' => 'pelanggan@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $this->assertSame('customer', User::where('email', 'pelanggan@example.com')->value('role'));
+        $this->get('/kasir/orders')->assertForbidden();
     }
 }

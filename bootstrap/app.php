@@ -16,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
         ]);
+
+        // Webhook Midtrans dikirim dari server Midtrans, tanpa token CSRF (diverifikasi lewat signature)
+        $middleware->validateCsrfTokens(except: ['payments/midtrans/notification']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

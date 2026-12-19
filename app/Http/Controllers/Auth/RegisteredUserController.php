@@ -40,6 +40,8 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            // Pendaftaran mandiri selalu pelanggan; default kolom role di database adalah kasir
+            'role' => 'customer',
         ]);
 
         event(new Registered($user));

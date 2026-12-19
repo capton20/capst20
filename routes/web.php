@@ -3,7 +3,12 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DiningTableController;
+use App\Http\Controllers\Customer\PaymentController;
+use App\Http\Controllers\Customer\ReservationController;
 use App\Http\Controllers\Kasir\MenuAvailabilityController;
+use App\Http\Controllers\Kasir\PaymentController as KasirPaymentController;
+use App\Http\Controllers\Kasir\ReservationController as KasirReservationController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\UserController;
@@ -60,6 +65,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Pengelolaan Meja (PBI-05)
     Route::resource('tables', DiningTableController::class)->except(['show']);
     Route::patch('/tables/{table}/toggle', [DiningTableController::class, 'toggle'])->name('tables.toggle');
+
+    // Laporan per periode (PBI-20)
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 });
 
 // ==========================================
@@ -73,6 +81,15 @@ Route::middleware(['auth', 'role:kasir,admin'])->prefix('kasir')->name('kasir.')
     Route::get('/orders', [KasirOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/board', [KasirOrderController::class, 'board'])->name('orders.board');
     Route::patch('/orders/{order}/status', [KasirOrderController::class, 'updateStatus'])->name('orders.status');
+
+    // PBI-15: Pembayaran tunai & struk, PBI-16: Riwayat pembayaran
+    Route::post('/orders/{order}/cash', [KasirPaymentController::class, 'storeCash'])->name('orders.cash');
+    Route::get('/orders/{order}/receipt', [KasirPaymentController::class, 'receipt'])->name('orders.receipt');
+    Route::get('/payments', [KasirPaymentController::class, 'index'])->name('payments.index');
+
+    // PBI-18: Kelola reservasi
+    Route::get('/reservations', [KasirReservationController::class, 'index'])->name('reservations.index');
+    Route::patch('/reservations/{reservation}/status', [KasirReservationController::class, 'updateStatus'])->name('reservations.status');
 });
 
 // ==========================================
@@ -92,6 +109,19 @@ Route::middleware(['auth'])->group(function () {
     // PBI-11: Tracking / Pantau Status Pesanan
     Route::get('/orders', [App\Http\Controllers\Customer\OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{id}', [App\Http\Controllers\Customer\OrderController::class, 'show'])->name('orders.show');
+
+    // PBI-13: Pembayaran online (Midtrans)
+    // GET agar bisa langsung diarahkan dari checkout; aman diulang karena link yang masih berlaku dipakai lagi
+    Route::get('/orders/{id}/pay', [PaymentController::class, 'pay'])->name('payments.pay');
+    Route::get('/payments/finish', [PaymentController::class, 'finish'])->name('payments.finish');
+
+    // PBI-17 & PBI-19: Reservasi pelanggan
+    Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
+    Route::get('/reservations/create', [ReservationController::class, 'create'])->name('reservations.create');
+    Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
 });
+
+// PBI-14: Webhook Midtrans (tanpa login, diverifikasi lewat signature)
+Route::post('/payments/midtrans/notification', [PaymentController::class, 'notification'])->name('payments.notification');
 
 require __DIR__.'/auth.php';

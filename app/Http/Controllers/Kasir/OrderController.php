@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Kasir;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,7 @@ class OrderController extends Controller
     // PBI-09: daftar pesanan masuk + rincian pesanan yang dipilih
     public function index(Request $request): View
     {
-        $query = Order::with(['user', 'diningTable', 'items'])->latest();
+        $query = Order::with(['user', 'diningTable', 'items', 'paidPayment'])->latest();
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -36,7 +37,7 @@ class OrderController extends Controller
 
         $orders = $query->get();
         $selected = $request->filled('order')
-            ? Order::with(['user', 'diningTable', 'items'])->find($request->order)
+            ? Order::with(['user', 'diningTable', 'items', 'paidPayment'])->find($request->order)
             : $orders->first();
 
         $counts = Order::whereDate('created_at', today())
@@ -44,7 +45,7 @@ class OrderController extends Controller
             ->groupBy('status')
             ->pluck('total', 'status');
 
-        $omzet = Order::whereDate('created_at', today())->where('status', 'selesai')->sum('total_price');
+        $omzet = Payment::where('status', 'berhasil')->whereDate('paid_at', today())->sum('amount');
 
         return view('kasir.orders.index', compact('orders', 'selected', 'counts', 'omzet'));
     }
