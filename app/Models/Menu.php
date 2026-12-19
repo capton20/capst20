@@ -57,10 +57,15 @@ class Menu extends Model
      */
     public function getImageUrlAttribute(): ?string
     {
-        if ($this->image && Storage::disk('public')->exists($this->image)) {
-            return Storage::disk('public')->url($this->image);
+        if (! $this->image) {
+            return null;
         }
 
-        return null;
+        // Cek file hanya di disk lokal; di S3 tiap pengecekan adalah satu request ke server
+        if (config('filesystems.disks.public.driver') === 'local' && ! Storage::disk('public')->exists($this->image)) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->image);
     }
 }

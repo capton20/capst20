@@ -16,7 +16,7 @@ class DiningTableController extends Controller
         $query = DiningTable::query()->orderBy('number');
 
         if ($request->filled('search')) {
-            $query->where('number', 'like', '%' . $request->search . '%');
+            $query->whereLike('number', '%' . $request->search . '%');
         }
 
         if ($request->status === 'aktif') {

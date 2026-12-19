@@ -25,7 +25,7 @@ class DemoDataSeeder extends Seeder
             ['name' => 'Siti Aminah', 'email' => 'siti@jogokopi.com'],
         ])->map(fn ($data) => User::firstOrCreate(['email' => $data['email']], [
             'name' => $data['name'],
-            'password' => Hash::make('password'),
+            'password' => Hash::make(env('SEED_PASSWORD', 'password')),
             'role' => 'customer',
             'email_verified_at' => now(),
         ]));

@@ -28,7 +28,7 @@ class OrderController extends Controller
             $orderId = ltrim(preg_replace('/\D/', '', $keyword), '0');
 
             $query->where(function ($q) use ($keyword, $orderId) {
-                $q->whereHas('user', fn ($u) => $u->where('name', 'like', "%{$keyword}%"));
+                $q->whereHas('user', fn ($u) => $u->whereLike('name', "%{$keyword}%"));
                 if ($orderId !== '') {
                     $q->orWhere('id', $orderId);
                 }

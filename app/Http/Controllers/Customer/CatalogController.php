@@ -18,7 +18,7 @@ class CatalogController extends Controller
         $query = Menu::query();
 
         if ($request->has('search') && $request->search != '') {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->whereLike('name', '%' . $request->search . '%');
         }
 
         if ($request->has('category_id') && $request->category_id != '') {
