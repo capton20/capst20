@@ -93,6 +93,16 @@ https://<alamat-aplikasi>/payments/midtrans/notification
 
 Di localhost, status diperbarui saat pelanggan kembali dari halaman Midtrans.
 
+## Deploy ke Vercel dan Supabase
+
+Aplikasi berjalan di Vercel lewat `api/index.php` dan `vercel.json`, dengan database PostgreSQL dan penyimpanan foto di Supabase. Isi konfigurasi di `.env.production` (jangan di-commit), lalu siapkan databasenya dari laptop:
+
+```bash
+php -d extension=pdo_pgsql artisan migrate --seed --force --env=production
+```
+
+Variabel yang sama diisikan ke Environment Variables di Vercel.
+
 ## Pengujian
 
 ```bash

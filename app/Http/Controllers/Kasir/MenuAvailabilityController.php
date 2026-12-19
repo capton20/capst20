@@ -16,7 +16,7 @@ class MenuAvailabilityController extends Controller
         $query = Menu::with('category');
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->whereLike('name', '%' . $request->search . '%');
         }
 
         if ($request->filled('category_id')) {

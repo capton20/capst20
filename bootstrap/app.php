@@ -17,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
         ]);
 
+        // Di Vercel, HTTPS dan alamat asli diteruskan lewat header proxy
+        $middleware->trustProxies(at: '*');
+
         // Webhook Midtrans dikirim dari server Midtrans, tanpa token CSRF (diverifikasi lewat signature)
         $middleware->validateCsrfTokens(except: ['payments/midtrans/notification']);
     })

@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@jogokopi.com'],
             [
                 'name' => 'Admin JOGO Kopi',
-                'password' => Hash::make('password'),
+                'password' => Hash::make(env('SEED_PASSWORD', 'password')),
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ]
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'kasir@jogokopi.com'],
             [
                 'name' => 'Kasir JOGO Kopi',
-                'password' => Hash::make('password'),
+                'password' => Hash::make(env('SEED_PASSWORD', 'password')),
                 'role' => 'kasir',
                 'email_verified_at' => now(),
             ]
@@ -122,7 +122,7 @@ class DatabaseSeeder extends Seeder
             );
 
             // Pasang foto contoh hanya kalau menu belum punya foto
-            if (! $saved->image_url) {
+            if (! $saved->image || Storage::disk('public')->fileMissing($saved->image)) {
                 Storage::disk('public')->put($menu['image'], file_get_contents(__DIR__ . '/images/' . basename($menu['image'])));
                 $saved->update(['image' => $menu['image']]);
             }
