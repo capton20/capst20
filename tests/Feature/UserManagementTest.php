@@ -196,4 +196,35 @@ class UserManagementTest extends TestCase
         $this->actingAs($kasir)->get(route('admin.users.create'))->assertStatus(403);
         $this->actingAs($kasir)->post(route('admin.users.store'), [])->assertStatus(403);
     }
+
+    public function test_editing_customer_keeps_customer_role(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $customer = User::factory()->create(['role' => 'customer']);
+
+        $this->actingAs($admin)->get(route('admin.users.index'))->assertSeeText('Pelanggan');
+        $this->get(route('admin.users.edit', $customer))->assertSee('value="customer"', false);
+
+        $this->put(route('admin.users.update', $customer), [
+            'name' => 'Nama Baru',
+            'email' => $customer->email,
+            'role' => 'customer',
+        ])->assertRedirect(route('admin.users.index'));
+
+        $this->assertSame(['Nama Baru', 'customer'], [$customer->fresh()->name, $customer->fresh()->role]);
+    }
+
+    public function test_staff_cannot_be_changed_to_customer(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $kasir = User::factory()->kasir()->create();
+
+        $this->actingAs($admin)->put(route('admin.users.update', $kasir), [
+            'name' => $kasir->name,
+            'email' => $kasir->email,
+            'role' => 'customer',
+        ])->assertSessionHasErrors('role');
+
+        $this->assertSame('kasir', $kasir->fresh()->role);
+    }
 }
