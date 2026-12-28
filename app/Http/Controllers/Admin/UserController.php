@@ -83,7 +83,8 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
-            'role' => ['required', Rule::in(['admin', 'kasir'])],
+            // Role saat ini ikut diterima agar akun pelanggan bisa diedit tanpa berubah peran.
+            'role' => ['required', Rule::in(['admin', 'kasir', $user->role])],
         ]);
 
         // Security: Prevent logged-in user from changing their own role

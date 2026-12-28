@@ -52,6 +52,16 @@
                         @endif
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            @if ($user->role === 'customer')
+                                <label class="flex items-start p-4 bg-stone-50 border border-stone-200 rounded-lg cursor-pointer hover:bg-amber-50/40 hover:border-amber-400 transition">
+                                    <input type="radio" name="role" value="customer" class="mt-1 text-amber-800 focus:ring-amber-700 border-stone-300" {{ old('role', $user->role) === 'customer' ? 'checked' : '' }} />
+                                    <div class="ms-3">
+                                        <span class="block text-sm font-bold text-stone-900">Pelanggan</span>
+                                        <span class="block text-xs text-stone-500 mt-0.5">Dapat memesan menu dan membuat reservasi.</span>
+                                    </div>
+                                </label>
+                            @endif
+
                             <label class="flex items-start p-4 bg-stone-50 border border-stone-200 rounded-lg cursor-pointer hover:bg-amber-50/40 hover:border-amber-400 transition">
                                 <input type="radio" name="role" value="kasir" class="mt-1 text-amber-800 focus:ring-amber-700 border-stone-300" {{ old('role', $user->role) === 'kasir' ? 'checked' : '' }} {{ $user->id === Auth::id() ? 'disabled' : '' }} />
                                 <div class="ms-3">
